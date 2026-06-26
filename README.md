@@ -1,153 +1,28 @@
 # Frigate Config GUI
 
-**DEVELOPMENT STATUS: ALPHA**
+A graphical configuration tool for [Frigate NVR](https://github.com/blakeblackshear/frigate),
+built with Electron, React, and TypeScript.
 
-This project is in early alpha development and is currently:
-- Under heavy development with frequent breaking changes
-- Only available for Linux (Windows support planned)
-- Not thoroughly tested in production environments
-- Missing some planned features
-- Subject to significant UI/UX changes
-- Built in the open with a vibe-coded approach in early phases; see disclosures below
+> **Note:** This repository is archived. For an actively maintained
+> alternative, see [testerz/frigate-composer](https://github.com/testerz/frigate-composer).
 
+## Status
 
-A professional desktop application for managing Frigate NVR configurations through an intuitive graphical interface. Built with modern web technologies and designed for reliability and ease of use.
+This project is no longer being developed. It was started as an experiment
+in using an earlier generation of AI coding assistants to build a Frigate
+configuration GUI, and progress was paused due to changing priorities.
+A different project has since filled the same need.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Build Status](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/build.yml/badge.svg)](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/build.yml)
-[![Flatpak Build](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/build-flatpak.yml/badge.svg)](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/build-flatpak.yml)
-[![Release](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/release-build.yml/badge.svg)](https://github.com/RyansOpenSauceRice/Frigate-Config-GUI/actions/workflows/release-build.yml)
-[![Development Status](https://img.shields.io/badge/Status-Alpha-red)](https://github.com/your-org/frigate-config-gui)
-[![Platform](https://img.shields.io/badge/Platform-Linux-green)](https://flathub.org)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.0-blue)](https://reactjs.org/)
-[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/RyansOpenSourceRice/Frigate-Config-GUI?label=openssf%20scorecard)](https://securityscorecards.dev/viewer/?uri=github.com/RyansOpenSourceRice/Frigate-Config-GUI)
-[![Vibe Coded: Disclosure](https://img.shields.io/badge/Vibe%20Coded-Disclosure-informational?style=flat-square)](https://github.com/danielrosehill/Vibe-Coded-Disclosure)
-[![Non-Working State: Disclosure](https://img.shields.io/badge/Non--Working%20State-Disclosure-orange?style=flat-square)](docs/NON_WORKING_STATE.md)
+The code is kept here for reference.
 
+## What was built
 
-<!-- 
-Release checklist badge (add when available on Flathub):
-[![Flatpak](https://img.shields.io/badge/Flatpak-available-green)](https://flathub.org)
--->
-
-## Overview
-
-Frigate Config GUI simplifies the configuration of Frigate NVR systems by providing a modern, intuitive interface for managing YAML configurations. Built with enterprise-grade technologies and designed for users of all technical levels.
-
-### Planned Features
-
-- **Visual Configuration**: Intuitive interface for all Frigate settings
-- **Real-time Validation**: Immediate feedback on configuration changes
-- **Multi-language Support**: Will support all UN official languages
-
-Note: Many features are still under development. Please check the project status before using in any environment.
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 18 or higher
-- npm or yarn
-- For Linux: flatpak and flatpak-builder
-- For Windows: WiX Toolset (for building MSI)
-
-### Installation
-
-⚠️ **Note: This application is in early alpha and not yet available on Flathub**
-
-The application will be distributed through Flathub for Linux systems. For now, you must build from source:
-
-1. Follow the [Building from Source](#building-from-source) instructions below
-2. Use at your own risk - this is alpha software
-3. Report issues on GitHub
-4. Backup your Frigate configuration before using this tool
-
-For detailed instructions, see our [Installation Guide](docs/user/installation.md).
-
-### Building from Source
-
-#### Quick Build (Recommended)
-
-We provide a comprehensive build script that handles all prerequisites and builds both the app and Flatpak package:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-org/frigate-config-gui.git
-   cd frigate-config-gui
-   ```
-
-2. Run the build script:
-   ```bash
-   ./tools/build-all.sh
-   ```
-
-The script supports several options:
-- `--app-only`: Build only the Electron app
-- `--flatpak-only`: Build only the Flatpak package
-- `--dev`: Start development environment
-
-#### Manual Build
-
-If you prefer to build manually:
-
-1. Install dependencies:
-   ```bash
-   npm ci
-   ```
-
-2. Build the application:
-   ```bash
-   npm run build
-   ```
-
-3. For Flatpak, use the dedicated script:
-   ```bash
-   ./tools/build.sh
-   ```
-
-For detailed build instructions, see our [Build Guide](docs/dev/building.md).
-
-## Documentation
-
-All documentation is available in the [docs](docs/index.md) directory:
-
-- [User Guide](docs/user/README.md)
-- [Developer Documentation](docs/dev/README.md)
-- [Contributing Guidelines](docs/contributing.md) (also available in [root directory](CONTRIBUTING.md))
-- [Technical Specifications](docs/specifications.md) (also available in [root directory](SPECIFICATIONS.md))
-- [Examples](docs/examples/README.md)
-
-## Contributing
-
-We welcome contributions! Please read our [Contributing Guidelines](CONTRIBUTING.md) before submitting pull requests.
-
-### Development Process
-
-This project follows Test-Driven Development (TDD) practices and uses modern tooling:
-
-- TypeScript for type safety
-- React with Radix UI for components
-- TailwindCSS for styling
-- Vitest for testing
-- Electron for cross-platform support
-## Disclosures
-
-- Vibe-coded development may be present in early phases. See: https://github.com/danielrosehill/Vibe-Coded-Disclosure
-- Some components may be in a non-working state while under active development. See: [Non-Working State Disclosure](docs/NON_WORKING_STATE.md)
-
-
-## Updates and Maintenance
-
-- Updates are distributed through Flathub
+- Electron desktop application (Linux-first, with planned Flatpak packaging)
+- Zod-based schema validation for Frigate configurations
+- A canvas-based polygon editor for Frigate zones
+- i18n scaffolding for the UN official languages
+- CI workflows for build, Flatpak packaging, release automation, and OpenSSF Scorecard
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments
-
-- [Frigate NVR](https://github.com/blakeblackshear/frigate) - The excellent NVR system this tool configures
-- [Electron](https://www.electronjs.org/) - Cross-platform desktop framework
-- [React](https://reactjs.org/) - UI framework
-- [Radix UI](https://www.radix-ui.com/) - Accessible component system
+MIT — see [LICENSE](LICENSE).
